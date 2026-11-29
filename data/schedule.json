@@ -1690,9 +1690,9 @@
         "away": "ATL",
         "homeId": "16",
         "awayId": "1",
-        "completed": false,
-        "homeScore": null,
-        "awayScore": null
+        "completed": true,
+        "homeScore": 28.0,
+        "awayScore": 14.0
       },
       {
         "date": "2026-11-29T18:00Z",
