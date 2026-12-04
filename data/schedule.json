@@ -1822,9 +1822,9 @@
         "away": "KC",
         "homeId": "14",
         "awayId": "12",
-        "completed": false,
-        "homeScore": null,
-        "awayScore": null
+        "completed": true,
+        "homeScore": 10.0,
+        "awayScore": 17.0
       },
       {
         "date": "2026-12-06T18:00Z",
