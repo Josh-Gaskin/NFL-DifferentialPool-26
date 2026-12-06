@@ -1848,16 +1848,6 @@
       },
       {
         "date": "2026-12-06T18:00Z",
-        "home": "TEN",
-        "away": "WSH",
-        "homeId": "10",
-        "awayId": "28",
-        "completed": false,
-        "homeScore": null,
-        "awayScore": null
-      },
-      {
-        "date": "2026-12-06T18:00Z",
         "home": "NO",
         "away": "GB",
         "homeId": "18",
@@ -1878,13 +1868,23 @@
       },
       {
         "date": "2026-12-06T18:00Z",
+        "home": "TEN",
+        "away": "WSH",
+        "homeId": "10",
+        "awayId": "28",
+        "completed": true,
+        "homeScore": 27.0,
+        "awayScore": 20.0
+      },
+      {
+        "date": "2026-12-06T18:00Z",
         "home": "TB",
         "away": "LAC",
         "homeId": "27",
         "awayId": "24",
-        "completed": false,
-        "homeScore": null,
-        "awayScore": null
+        "completed": true,
+        "homeScore": 20.0,
+        "awayScore": 12.0
       },
       {
         "date": "2026-12-06T21:05Z",
