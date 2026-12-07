@@ -1817,14 +1817,34 @@
     ],
     "13": [
       {
+        "date": "2026-12-08T01:15Z",
+        "home": "SEA",
+        "away": "DAL",
+        "homeId": "26",
+        "awayId": "6",
+        "completed": false,
+        "homeScore": null,
+        "awayScore": null
+      },
+      {
+        "date": "2026-12-04T01:15Z",
+        "home": "LAR",
+        "away": "KC",
+        "homeId": "14",
+        "awayId": "12",
+        "completed": true,
+        "homeScore": 10.0,
+        "awayScore": 17.0
+      },
+      {
         "date": "2026-12-06T18:00Z",
         "home": "ATL",
         "away": "DET",
         "homeId": "1",
         "awayId": "8",
-        "completed": false,
-        "homeScore": null,
-        "awayScore": null
+        "completed": true,
+        "homeScore": 12.0,
+        "awayScore": 20.0
       },
       {
         "date": "2026-12-06T18:00Z",
@@ -1832,9 +1852,9 @@
         "away": "JAX",
         "homeId": "3",
         "awayId": "30",
-        "completed": false,
-        "homeScore": null,
-        "awayScore": null
+        "completed": true,
+        "homeScore": 27.0,
+        "awayScore": 9.0
       },
       {
         "date": "2026-12-06T18:00Z",
@@ -1842,29 +1862,9 @@
         "away": "CIN",
         "homeId": "5",
         "awayId": "4",
-        "completed": false,
-        "homeScore": null,
-        "awayScore": null
-      },
-      {
-        "date": "2026-12-06T18:00Z",
-        "home": "NO",
-        "away": "GB",
-        "homeId": "18",
-        "awayId": "9",
-        "completed": false,
-        "homeScore": null,
-        "awayScore": null
-      },
-      {
-        "date": "2026-12-06T18:00Z",
-        "home": "NYG",
-        "away": "SF",
-        "homeId": "19",
-        "awayId": "25",
-        "completed": false,
-        "homeScore": null,
-        "awayScore": null
+        "completed": true,
+        "homeScore": 27.0,
+        "awayScore": 10.0
       },
       {
         "date": "2026-12-06T18:00Z",
@@ -1875,6 +1875,26 @@
         "completed": true,
         "homeScore": 27.0,
         "awayScore": 20.0
+      },
+      {
+        "date": "2026-12-06T18:00Z",
+        "home": "NO",
+        "away": "GB",
+        "homeId": "18",
+        "awayId": "9",
+        "completed": true,
+        "homeScore": 20.0,
+        "awayScore": 33.0
+      },
+      {
+        "date": "2026-12-06T18:00Z",
+        "home": "NYG",
+        "away": "SF",
+        "homeId": "19",
+        "awayId": "25",
+        "completed": true,
+        "homeScore": 23.0,
+        "awayScore": 33.0
       },
       {
         "date": "2026-12-06T18:00Z",
@@ -1892,9 +1912,9 @@
         "away": "MIA",
         "homeId": "7",
         "awayId": "15",
-        "completed": false,
-        "homeScore": null,
-        "awayScore": null
+        "completed": true,
+        "homeScore": 41.0,
+        "awayScore": 10.0
       },
       {
         "date": "2026-12-06T21:05Z",
@@ -1902,9 +1922,9 @@
         "away": "PHI",
         "homeId": "22",
         "awayId": "21",
-        "completed": false,
-        "homeScore": null,
-        "awayScore": null
+        "completed": true,
+        "homeScore": 39.0,
+        "awayScore": 38.0
       },
       {
         "date": "2026-12-06T21:25Z",
@@ -1912,9 +1932,9 @@
         "away": "CAR",
         "homeId": "16",
         "awayId": "29",
-        "completed": false,
-        "homeScore": null,
-        "awayScore": null
+        "completed": true,
+        "homeScore": 30.0,
+        "awayScore": 17.0
       },
       {
         "date": "2026-12-06T21:25Z",
@@ -1922,9 +1942,9 @@
         "away": "BUF",
         "homeId": "17",
         "awayId": "2",
-        "completed": false,
-        "homeScore": null,
-        "awayScore": null
+        "completed": true,
+        "homeScore": 26.0,
+        "awayScore": 24.0
       },
       {
         "date": "2026-12-07T01:20Z",
@@ -1932,29 +1952,9 @@
         "away": "HOU",
         "homeId": "23",
         "awayId": "34",
-        "completed": false,
-        "homeScore": null,
-        "awayScore": null
-      },
-      {
-        "date": "2026-12-04T01:15Z",
-        "home": "LAR",
-        "away": "KC",
-        "homeId": "14",
-        "awayId": "12",
         "completed": true,
-        "homeScore": 10.0,
-        "awayScore": 17.0
-      },
-      {
-        "date": "2026-12-08T01:15Z",
-        "home": "SEA",
-        "away": "DAL",
-        "homeId": "26",
-        "awayId": "6",
-        "completed": false,
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 13.0,
+        "awayScore": 10.0
       }
     ],
     "14": [
