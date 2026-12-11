@@ -1964,9 +1964,9 @@
         "away": "MIN",
         "homeId": "17",
         "awayId": "16",
-        "completed": false,
-        "homeScore": null,
-        "awayScore": null
+        "completed": true,
+        "homeScore": 9.0,
+        "awayScore": 10.0
       },
       {
         "date": "2026-12-13T18:00Z",
