@@ -220,3 +220,31 @@ thead .sticky-col { background: var(--bg-alt); z-index: 2; }
   font-size: 0.85em;
   margin-left: 4px;
 }
+
+/* ---------- Standings comparison ---------- */
+.standings-form { display: flex; flex-direction: column; gap: 0.5rem; margin: 1rem 0; max-width: 640px; }
+.standings-form input,
+.standings-form textarea {
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 6px;
+  padding: 0.5rem;
+  font-family: inherit;
+  font-size: 0.85rem;
+}
+.standings-form textarea { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.standings-msg { font-size: 0.85rem; color: var(--text-dim); }
+.standings-msg.ok { color: var(--good); }
+.standings-msg.warn { color: #d29922; }
+.standings-msg code { color: var(--text); }
+.standings-summary { font-weight: 600; margin: 0.5rem 0; }
+.standings-h { font-size: 1rem; margin: 1.5rem 0 0.5rem; }
+tr.me-row td { background: #0d2847; }
+.delta-good { color: var(--good); font-weight: 600; }
+.delta-bad { color: var(--bad); font-weight: 600; }
+.plan-pts { color: var(--text-dim); font-size: 0.85em; }
+#standings-table { min-width: 760px; }
+#standings-plan { border-collapse: collapse; font-size: 0.8rem; white-space: nowrap; }
+#standings-plan th, #standings-plan td { border: 1px solid var(--border); padding: 0.3rem 0.5rem; text-align: center; }
+#standings-plan .bye { color: #484f58; }
