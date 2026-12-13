@@ -18,6 +18,13 @@ import {
   HOME_FIELD_ADVANTAGE,
 } from "./firebase-config.js";
 import { hungarianAssign, INFEASIBLE } from "./hungarian.js";
+import {
+  makeNormalizer,
+  parsePoolPaste,
+  verifyPicks,
+  openWeeksFor,
+  projectBestCase,
+} from "./standings.js";
 
 // ---------- Firebase setup ----------
 const app = initializeApp(firebaseConfig);
@@ -44,7 +51,8 @@ let scheduleIndex = {};   // { [week]: { [abbr]: {opponent, isHome, completed, m
 let lockedSlots = {};     // Firestore data: { [slotId]: {team, week, opponent, isHome, predictedDiff, actualDiff?} }
 let editingResults = new Set(); // slot ids currently showing the manual-score inputs
 let matrixMode = "matchup"; // "matchup" | "diff"
-let activeTab = "picks";    // "picks" | "matrix" | "fpi"
+let activeTab = "picks";    // "picks" | "matrix" | "fpi" | "standings"
+let entries = {};           // other pool entries pasted in for comparison: { [id]: {name, rank, picks:[{week,team,points}]} }
 let lastPlan = {};          // cached optimizer output, reused so tab switches don't recompute
 
 const SLOTS = buildSlots();
@@ -436,6 +444,219 @@ function renderFpiRankings() {
     rows || `<tr><td colspan="4" class="pending">FPI data not loaded yet — run the data pipeline.</td></tr>`;
 }
 
+// ---------- Standings comparison ----------
+// Pool scoring: points = how much your pick LOST by (higher is better). That is the reverse
+// of the picked-minus-opponent sign used on the other tabs, so everything on this tab is in
+// pool points to match the pool site's leaderboard.
+
+function esc(str) {
+  return String(str).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+function fmtPts(n) {
+  if (n == null || Number.isNaN(n)) return "-";
+  const r = Math.round(n * 10) / 10 + 0; // "+ 0" turns -0 into 0
+  return (r > 0 ? "+" : "") + r;
+}
+
+function slugify(name) {
+  return name.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || `entry-${Date.now()}`;
+}
+
+// A team can still be picked for a week only if it plays and that game hasn't finished.
+function isPickable(abbr, week) {
+  const g = (scheduleIndex[week] || {})[abbr];
+  return !!g && !g.completed;
+}
+
+async function saveEntry(id, name, picks, rank) {
+  await setDoc(
+    picksRef,
+    { entries: { [id]: { name, rank: rank ?? null, picks, updated: Date.now() } } },
+    { merge: true }
+  );
+}
+
+async function removeEntry(id) {
+  await updateDoc(picksRef, { [`entries.${id}`]: deleteField() });
+}
+
+function projectionFor(usedTeams, countsByWeek) {
+  return projectBestCase({
+    teams,
+    usedTeams,
+    openWeeks: openWeeksFor(countsByWeek, DOUBLE_PICK_WEEKS, TOTAL_WEEKS),
+    isPickable,
+    predictedMargin,
+  });
+}
+
+function computeStandingsRows() {
+  const rows = [];
+
+  // You: results in + locked-but-unplayed picks (fixed) + optimizer for open slots
+  const counts = {};
+  let soFar = 0;
+  let pendingFixed = 0;
+  const lockedPlan = [];
+  Object.values(lockedSlots).forEach((l) => {
+    counts[l.week] = (counts[l.week] || 0) + 1;
+    const manual = l.actualDiff != null ? l.actualDiff : null;
+    const auto = getAutoResult(l.team, l.week);
+    const eff = manual != null ? manual : auto ? auto.diff : null;
+    if (eff != null) {
+      soFar += -eff;
+    } else {
+      const p = -(l.predictedDiff ?? 0);
+      pendingFixed += p;
+      lockedPlan.push({ week: l.week, team: l.team, points: p, locked: true });
+    }
+  });
+  const usedMe = new Set(Object.values(lockedSlots).map((s) => s.team));
+  const projMe = projectionFor(usedMe, counts);
+  rows.push({
+    id: "__me", name: "You", isMe: true, rank: null,
+    picksMade: usedMe.size, teamsLeft: teams.length - usedMe.size,
+    soFar, remaining: pendingFixed + projMe.points,
+    plan: [...lockedPlan, ...projMe.picks],
+  });
+
+  // Everyone else: pasted points + best case for their remaining teams/weeks
+  Object.entries(entries).forEach(([id, e]) => {
+    const picks = e.picks || [];
+    const used = new Set(picks.map((p) => p.team));
+    const c = {};
+    picks.forEach((p) => { c[p.week] = (c[p.week] || 0) + 1; });
+    const proj = projectionFor(used, c);
+    rows.push({
+      id, name: e.name || id, isMe: false, rank: e.rank ?? null,
+      picksMade: picks.length, teamsLeft: teams.length - used.size,
+      soFar: picks.reduce((s, p) => s + p.points, 0),
+      remaining: proj.points,
+      plan: proj.picks,
+    });
+  });
+
+  rows.forEach((r) => { r.final = r.soFar + r.remaining; });
+  rows.sort((a, b) => b.final - a.final);
+  return rows;
+}
+
+function deltaCell(delta) {
+  if (Math.abs(delta) < 0.05) return `<td>0</td>`;
+  // positive = they're ahead of you (bad for you)
+  return `<td class="${delta > 0 ? "delta-bad" : "delta-good"}">${fmtPts(delta)}</td>`;
+}
+
+function renderStandings() {
+  if (!teams.length) return;
+  const rows = computeStandingsRows();
+  const me = rows.find((r) => r.isMe);
+  const others = rows.filter((r) => !r.isMe);
+
+  const summary = el("#standings-summary");
+  if (!others.length) {
+    summary.textContent = "No competitors added yet — paste one above to start comparing.";
+  } else {
+    const ahead = others.filter((r) => r.final > me.final + 0.05).length;
+    summary.textContent = `${ahead} of ${others.length} tracked ${others.length === 1 ? "entry has" : "entries have"} a higher best-case final than you.`;
+  }
+
+  el("#standings-table tbody").innerHTML = rows
+    .map((r) => `
+      <tr class="${r.isMe ? "me-row" : ""}">
+        <td class="team-cell">${esc(r.name)}</td>
+        <td>${r.rank ?? "-"}</td>
+        <td>${fmtPts(r.soFar)}</td>
+        <td>${fmtPts(r.remaining)}</td>
+        <td><strong>${fmtPts(r.final)}</strong></td>
+        ${r.isMe ? "<td>-</td><td>-</td>" : deltaCell(r.soFar - me.soFar) + deltaCell(r.final - me.final)}
+        <td>${r.teamsLeft}</td>
+        <td>${r.isMe ? "" : `<button data-remove-entry="${esc(r.id)}">remove</button>`}</td>
+      </tr>`)
+    .join("");
+
+  // Week-by-week best-case plan for everyone's remaining slots
+  const planWeeks = [...new Set(rows.flatMap((r) => r.plan.map((p) => p.week)))].sort((a, b) => a - b);
+  el("#standings-plan thead").innerHTML = `<tr><th class="sticky-col">Entry</th>${planWeeks.map((w) => `<th>Wk ${w}</th>`).join("")}</tr>`;
+  el("#standings-plan tbody").innerHTML = rows
+    .map((r) => {
+      const cells = planWeeks
+        .map((w) => {
+          const here = r.plan.filter((p) => p.week === w);
+          if (!here.length) return `<td class="bye">-</td>`;
+          return `<td>${here
+            .map((p) => `<div>${p.locked ? "🔒 " : ""}${p.team} <span class="plan-pts">${fmtPts(p.points)}</span></div>`)
+            .join("")}</td>`;
+        })
+        .join("");
+      return `<tr class="${r.isMe ? "me-row" : ""}"><td class="sticky-col team-cell">${esc(r.name)}</td>${cells}</tr>`;
+    })
+    .join("");
+
+  document.querySelectorAll("[data-remove-entry]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const e = entries[btn.dataset.removeEntry];
+      if (confirm(`Remove "${e ? e.name : "this entry"}" from the comparison?`)) removeEntry(btn.dataset.removeEntry);
+    });
+  });
+}
+
+el("#standings-save")?.addEventListener("click", async () => {
+  const msg = el("#standings-msg");
+  const say = (lines, cls = "") => { msg.className = `standings-msg ${cls}`; msg.innerHTML = lines.map((l) => `<div>${l}</div>`).join(""); };
+
+  const name = el("#standings-name").value.trim();
+  if (!name) return say(["Give the entry a name first."], "warn");
+  if (!teams.length) return say(["Team data hasn't loaded yet — try again in a moment."], "warn");
+
+  const normalize = makeNormalizer(teams.map((t) => t.abbr));
+  const parsed = parsePoolPaste(el("#standings-paste").value, normalize, TOTAL_WEEKS);
+  if (parsed.unknown.length) {
+    return say([`Unrecognized team code(s): <strong>${esc(parsed.unknown.join(", "))}</strong>. Nothing was saved — tell me what those map to and I'll add them.`], "warn");
+  }
+  if (!parsed.picks.length) {
+    return say(["Couldn't find any rows like <code>Week 1&nbsp;&nbsp;DAL&nbsp;&nbsp;8&nbsp;&nbsp;8</code> in what you pasted."], "warn");
+  }
+
+  const check = verifyPicks(parsed.picks, (week, team) => (scheduleIndex[week] || {})[team]);
+  const picks = parsed.picks.map((p) => ({ week: p.week, team: p.team, points: check.flip ? -p.points : p.points }));
+  const id = slugify(name);
+  const replaced = !!entries[id];
+
+  try {
+    await saveEntry(id, name, picks, parsed.rank);
+  } catch (e) {
+    return say([`Couldn't save: ${esc(e.message)}`], "warn");
+  }
+
+  const weeks = picks.map((p) => p.week);
+  const lines = [`${replaced ? "Updated" : "Saved"} <strong>${esc(name)}</strong>: ${picks.length} picks, weeks ${Math.min(...weeks)}–${Math.max(...weeks)}${parsed.rank != null ? `, rank ${parsed.rank}` : ""}.`];
+  let cls = "ok";
+  if (check.checked) {
+    lines.push(`Checked against ESPN final scores: ${check.matched} of ${check.checked} completed games match.`);
+    if (check.flip) lines.push("Your paste had the opposite sign from the pool's usual scoring, so I flipped it.");
+    if (check.mismatches.length) {
+      cls = "warn";
+      lines.push("These didn't match ESPN (check the paste or ESPN data): " +
+        check.mismatches.slice(0, 5).map((m) => `wk ${m.week} ${m.team} (paste ${m.points}, ESPN ${-m.espnDiff})`).join("; "));
+    }
+  } else {
+    lines.push("No completed games to check against yet, so the sign wasn't verified.");
+  }
+  if (check.noGame.length) {
+    cls = "warn";
+    lines.push("No ESPN game found for: " + check.noGame.slice(0, 5).map((m) => `wk ${m.week} ${m.team}`).join(", ") + " (bye week or typo?).");
+  }
+  const dupes = picks.map((p) => p.team).filter((t, i, a) => a.indexOf(t) !== i);
+  if (dupes.length) { cls = "warn"; lines.push(`Heads up: ${esc([...new Set(dupes)].join(", "))} appears more than once in this entry.`); }
+  if (parsed.skipped) lines.push(`Skipped ${parsed.skipped} line(s) that didn't look like pick rows.`);
+  say(lines, cls);
+
+  el("#standings-paste").value = "";
+  el("#standings-name").value = "";
+});
+
 // ---------- Tabs & matrix mode toggle ----------
 document.querySelectorAll("[data-tab]").forEach((btn) => {
   btn.addEventListener("click", () => {
@@ -445,8 +666,10 @@ document.querySelectorAll("[data-tab]").forEach((btn) => {
     el("#picks-view").classList.toggle("hidden", activeTab !== "picks");
     el("#matrix-view").classList.toggle("hidden", activeTab !== "matrix");
     el("#fpi-view").classList.toggle("hidden", activeTab !== "fpi");
+    el("#standings-view")?.classList.toggle("hidden", activeTab !== "standings");
     if (activeTab === "matrix") renderMatrix(lastPlan); // build it on demand, not on every load
     if (activeTab === "fpi") renderFpiRankings();
+    if (activeTab === "standings") renderStandings();
   });
 });
 
@@ -465,6 +688,7 @@ function render() {
   renderPicks(lastPlan);
   if (activeTab === "matrix") renderMatrix(lastPlan); // skip building it (and its images) while on the Picks tab
   if (activeTab === "fpi") renderFpiRankings();
+  if (activeTab === "standings") renderStandings();
 }
 
 // ---------- Startup ----------
@@ -472,7 +696,9 @@ function render() {
   await loadStaticData();
   render(); // first paint using local JSON only — don't wait on Firestore's round trip
   onSnapshot(picksRef, (snap) => {
-    lockedSlots = snap.exists() ? snap.data().slots || {} : {};
+    const data = snap.exists() ? snap.data() : {};
+    lockedSlots = data.slots || {};
+    entries = data.entries || {};
     render();
   });
 })();
