@@ -1959,16 +1959,6 @@
     ],
     "14": [
       {
-        "date": "2026-12-11T01:15Z",
-        "home": "NE",
-        "away": "MIN",
-        "homeId": "17",
-        "awayId": "16",
-        "completed": true,
-        "homeScore": 9.0,
-        "awayScore": 10.0
-      },
-      {
         "date": "2026-12-13T18:00Z",
         "home": "CIN",
         "away": "KC",
@@ -2097,6 +2087,16 @@
         "completed": false,
         "homeScore": null,
         "awayScore": null
+      },
+      {
+        "date": "2026-12-11T01:15Z",
+        "home": "NE",
+        "away": "MIN",
+        "homeId": "17",
+        "awayId": "16",
+        "completed": true,
+        "homeScore": 9.0,
+        "awayScore": 10.0
       },
       {
         "date": "2026-12-15T01:15Z",
