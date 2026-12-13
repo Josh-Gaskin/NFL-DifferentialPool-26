@@ -21,6 +21,7 @@
     <button data-tab="picks" class="active">Picks & Strategy</button>
     <button data-tab="matrix">Full Schedule</button>
     <button data-tab="fpi">FPI Rankings</button>
+    <button data-tab="standings">Standings Comparison</button>
   </nav>
 
   <main id="app-view">
@@ -83,6 +84,53 @@
         </thead>
         <tbody></tbody>
       </table>
+    </section>
+
+    <section id="standings-view" class="hidden">
+      <p class="explainer">
+        Compare yourself to other entries in the pool. Copy an entry's pick table from the pool site and paste it below
+        (the <code>Week / Pick / Points / Rank</code> table), give it a name, and save. Saving a name you've already used
+        replaces that entry, so just re-paste each week to refresh it. Entries are shared with your partner.<br><br>
+        Everything here is in <strong>pool points</strong> (how much the pick lost by; <strong>higher is better</strong>), so your
+        "points so far" should match the pool leaderboard. Note this is the reverse sign of the Picks tab.
+        "Best case" is each entry's highest possible finish using only the teams it has left, today's FPI, and only games that haven't finished yet &mdash; it's a ceiling, not a prediction.
+      </p>
+
+      <div class="standings-form">
+        <input id="standings-name" type="text" placeholder="Entry name (e.g. the team's name on the pool site)">
+        <textarea id="standings-paste" rows="7" placeholder="Paste the table here:&#10;Week&#9;Pick&#9;Points&#9;Rank&#10;Week 1&#9;DAL&#9;8&#9;8&#10;..."></textarea>
+        <div><button id="standings-save">Save entry</button></div>
+        <div id="standings-msg" class="standings-msg"></div>
+      </div>
+
+      <p id="standings-summary" class="standings-summary"></p>
+
+      <div class="matrix-scroll">
+        <table id="standings-table">
+          <thead>
+            <tr>
+              <th>Entry</th>
+              <th>Pool rank</th>
+              <th>Points so far</th>
+              <th>Best-case remaining</th>
+              <th>Best-case final</th>
+              <th title="Their points so far minus yours. Positive = they're ahead.">Now vs you</th>
+              <th title="Their best-case final minus yours. Positive = their ceiling is higher.">Ceiling vs you</th>
+              <th>Teams left</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <h3 class="standings-h">Best-case plan for the remaining weeks</h3>
+      <div class="matrix-scroll">
+        <table id="standings-plan">
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+      </div>
     </section>
   </main>
 
