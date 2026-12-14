@@ -1959,14 +1959,24 @@
     ],
     "14": [
       {
-        "date": "2026-12-14T01:20Z",
-        "home": "GB",
-        "away": "BUF",
-        "homeId": "9",
-        "awayId": "2",
+        "date": "2026-12-15T01:15Z",
+        "home": "JAX",
+        "away": "PIT",
+        "homeId": "30",
+        "awayId": "23",
         "completed": false,
         "homeScore": null,
         "awayScore": null
+      },
+      {
+        "date": "2026-12-11T01:15Z",
+        "home": "NE",
+        "away": "MIN",
+        "homeId": "17",
+        "awayId": "16",
+        "completed": true,
+        "homeScore": 9.0,
+        "awayScore": 10.0
       },
       {
         "date": "2026-12-13T18:00Z",
@@ -2089,24 +2099,14 @@
         "awayScore": 10.0
       },
       {
-        "date": "2026-12-11T01:15Z",
-        "home": "NE",
-        "away": "MIN",
-        "homeId": "17",
-        "awayId": "16",
+        "date": "2026-12-14T01:20Z",
+        "home": "GB",
+        "away": "BUF",
+        "homeId": "9",
+        "awayId": "2",
         "completed": true,
-        "homeScore": 9.0,
-        "awayScore": 10.0
-      },
-      {
-        "date": "2026-12-15T01:15Z",
-        "home": "JAX",
-        "away": "PIT",
-        "homeId": "30",
-        "awayId": "23",
-        "completed": false,
-        "homeScore": null,
-        "awayScore": null
+        "homeScore": 37.0,
+        "awayScore": 40.0
       }
     ],
     "15": [
