@@ -1959,16 +1959,6 @@
     ],
     "14": [
       {
-        "date": "2026-12-15T01:15Z",
-        "home": "JAX",
-        "away": "PIT",
-        "homeId": "30",
-        "awayId": "23",
-        "completed": false,
-        "homeScore": null,
-        "awayScore": null
-      },
-      {
         "date": "2026-12-11T01:15Z",
         "home": "NE",
         "away": "MIN",
@@ -2107,6 +2097,16 @@
         "completed": true,
         "homeScore": 37.0,
         "awayScore": 40.0
+      },
+      {
+        "date": "2026-12-15T01:15Z",
+        "home": "JAX",
+        "away": "PIT",
+        "homeId": "30",
+        "awayId": "23",
+        "completed": true,
+        "homeScore": 27.0,
+        "awayScore": 9.0
       }
     ],
     "15": [
@@ -2313,17 +2313,7 @@
         "awayScore": null
       },
       {
-        "date": "2026-12-27T05:00Z",
-        "home": "ATL",
-        "away": "TB",
-        "homeId": "1",
-        "awayId": "27",
-        "completed": false,
-        "homeScore": null,
-        "awayScore": null
-      },
-      {
-        "date": "2026-12-27T05:00Z",
+        "date": "2026-12-26T21:30Z",
         "home": "IND",
         "away": "CIN",
         "homeId": "11",
@@ -2333,7 +2323,7 @@
         "awayScore": null
       },
       {
-        "date": "2026-12-27T05:00Z",
+        "date": "2026-12-27T01:00Z",
         "home": "MIN",
         "away": "WSH",
         "homeId": "16",
@@ -2343,11 +2333,11 @@
         "awayScore": null
       },
       {
-        "date": "2026-12-27T05:00Z",
-        "home": "PIT",
-        "away": "CAR",
-        "homeId": "23",
-        "awayId": "29",
+        "date": "2026-12-27T18:00Z",
+        "home": "ATL",
+        "away": "TB",
+        "homeId": "1",
+        "awayId": "27",
         "completed": false,
         "homeScore": null,
         "awayScore": null
@@ -2378,6 +2368,16 @@
         "away": "NE",
         "homeId": "20",
         "awayId": "17",
+        "completed": false,
+        "homeScore": null,
+        "awayScore": null
+      },
+      {
+        "date": "2026-12-27T18:00Z",
+        "home": "PIT",
+        "away": "CAR",
+        "homeId": "23",
+        "awayId": "29",
         "completed": false,
         "homeScore": null,
         "awayScore": null
