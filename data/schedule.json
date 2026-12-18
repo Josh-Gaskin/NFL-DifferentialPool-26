@@ -2116,9 +2116,9 @@
         "away": "SF",
         "homeId": "24",
         "awayId": "25",
-        "completed": false,
-        "homeScore": null,
-        "awayScore": null
+        "completed": true,
+        "homeScore": 21.0,
+        "awayScore": 31.0
       },
       {
         "date": "2026-12-19T22:00Z",
