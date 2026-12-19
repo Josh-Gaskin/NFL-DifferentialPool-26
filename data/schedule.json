@@ -422,9 +422,9 @@
         "away": "NE",
         "homeId": "30",
         "awayId": "17",
-        "completed": true,
-        "homeScore": 35.0,
-        "awayScore": 6.0
+        "completed": false,
+        "homeScore": null,
+        "awayScore": null
       },
       {
         "date": "2026-09-27T20:05Z",
@@ -462,9 +462,9 @@
         "away": "LV",
         "homeId": "18",
         "awayId": "13",
-        "completed": true,
-        "homeScore": 27.0,
-        "awayScore": 35.0
+        "completed": false,
+        "homeScore": null,
+        "awayScore": null
       },
       {
         "date": "2026-09-28T00:20Z",
