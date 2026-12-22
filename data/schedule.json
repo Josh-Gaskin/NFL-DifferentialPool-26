@@ -2445,41 +2445,21 @@
         "awayScore": null
       },
       {
-        "date": "2027-01-03T05:00Z",
-        "home": "NE",
-        "away": "DEN",
-        "homeId": "17",
-        "awayId": "7",
-        "completed": false,
-        "homeScore": null,
-        "awayScore": null
-      },
-      {
-        "date": "2027-01-03T05:00Z",
-        "home": "LAC",
-        "away": "KC",
-        "homeId": "24",
-        "awayId": "12",
-        "completed": false,
-        "homeScore": null,
-        "awayScore": null
-      },
-      {
-        "date": "2027-01-03T05:00Z",
-        "home": "TB",
-        "away": "LAR",
-        "homeId": "27",
-        "awayId": "14",
-        "completed": false,
-        "homeScore": null,
-        "awayScore": null
-      },
-      {
-        "date": "2027-01-03T05:00Z",
+        "date": "2027-01-02T21:30Z",
         "home": "JAX",
         "away": "WSH",
         "homeId": "30",
         "awayId": "28",
+        "completed": false,
+        "homeScore": null,
+        "awayScore": null
+      },
+      {
+        "date": "2027-01-03T01:00Z",
+        "home": "LAC",
+        "away": "KC",
+        "homeId": "24",
+        "awayId": "12",
         "completed": false,
         "homeScore": null,
         "awayScore": null
@@ -2546,6 +2526,16 @@
       },
       {
         "date": "2027-01-03T18:00Z",
+        "home": "TB",
+        "away": "LAR",
+        "homeId": "27",
+        "awayId": "14",
+        "completed": false,
+        "homeScore": null,
+        "awayScore": null
+      },
+      {
+        "date": "2027-01-03T18:00Z",
         "home": "CAR",
         "away": "SEA",
         "homeId": "29",
@@ -2575,11 +2565,21 @@
         "awayScore": null
       },
       {
-        "date": "2027-01-04T01:20Z",
+        "date": "2027-01-03T21:25Z",
         "home": "SF",
         "away": "PHI",
         "homeId": "25",
         "awayId": "21",
+        "completed": false,
+        "homeScore": null,
+        "awayScore": null
+      },
+      {
+        "date": "2027-01-04T01:20Z",
+        "home": "NE",
+        "away": "DEN",
+        "homeId": "17",
+        "awayId": "7",
         "completed": false,
         "homeScore": null,
         "awayScore": null
