@@ -2273,46 +2273,6 @@
     ],
     "16": [
       {
-        "date": "2026-12-25T18:00Z",
-        "home": "CHI",
-        "away": "GB",
-        "homeId": "3",
-        "awayId": "9",
-        "completed": false,
-        "homeScore": null,
-        "awayScore": null
-      },
-      {
-        "date": "2026-12-25T21:30Z",
-        "home": "DEN",
-        "away": "BUF",
-        "homeId": "7",
-        "awayId": "2",
-        "completed": false,
-        "homeScore": null,
-        "awayScore": null
-      },
-      {
-        "date": "2026-12-26T01:15Z",
-        "home": "SEA",
-        "away": "LAR",
-        "homeId": "26",
-        "awayId": "14",
-        "completed": false,
-        "homeScore": null,
-        "awayScore": null
-      },
-      {
-        "date": "2026-12-25T01:15Z",
-        "home": "PHI",
-        "away": "HOU",
-        "homeId": "21",
-        "awayId": "34",
-        "completed": true,
-        "homeScore": 13.0,
-        "awayScore": 17.0
-      },
-      {
         "date": "2026-12-26T21:30Z",
         "home": "IND",
         "away": "CIN",
@@ -2331,6 +2291,46 @@
         "completed": false,
         "homeScore": null,
         "awayScore": null
+      },
+      {
+        "date": "2026-12-25T01:15Z",
+        "home": "PHI",
+        "away": "HOU",
+        "homeId": "21",
+        "awayId": "34",
+        "completed": true,
+        "homeScore": 13.0,
+        "awayScore": 17.0
+      },
+      {
+        "date": "2026-12-25T18:00Z",
+        "home": "CHI",
+        "away": "GB",
+        "homeId": "3",
+        "awayId": "9",
+        "completed": true,
+        "homeScore": 21.0,
+        "awayScore": 19.0
+      },
+      {
+        "date": "2026-12-25T21:30Z",
+        "home": "DEN",
+        "away": "BUF",
+        "homeId": "7",
+        "awayId": "2",
+        "completed": true,
+        "homeScore": 20.0,
+        "awayScore": 24.0
+      },
+      {
+        "date": "2026-12-26T01:15Z",
+        "home": "SEA",
+        "away": "LAR",
+        "homeId": "26",
+        "awayId": "14",
+        "completed": true,
+        "homeScore": 20.0,
+        "awayScore": 13.0
       },
       {
         "date": "2026-12-27T18:00Z",
