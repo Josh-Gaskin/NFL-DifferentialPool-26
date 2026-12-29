@@ -2273,16 +2273,6 @@
     ],
     "16": [
       {
-        "date": "2026-12-29T01:15Z",
-        "home": "DET",
-        "away": "NYG",
-        "homeId": "8",
-        "awayId": "19",
-        "completed": false,
-        "homeScore": null,
-        "awayScore": null
-      },
-      {
         "date": "2026-12-25T01:15Z",
         "home": "PHI",
         "away": "HOU",
@@ -2431,6 +2421,16 @@
         "completed": true,
         "homeScore": 24.0,
         "awayScore": 30.0
+      },
+      {
+        "date": "2026-12-29T01:15Z",
+        "home": "DET",
+        "away": "NYG",
+        "homeId": "8",
+        "awayId": "19",
+        "completed": true,
+        "homeScore": 17.0,
+        "awayScore": 10.0
       }
     ],
     "17": [
