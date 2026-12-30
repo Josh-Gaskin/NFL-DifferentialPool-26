@@ -1,6 +1,6 @@
 {
   "year": 2026,
-  "updated": "2026-12-29T20:32:07Z",
+  "updated": "2026-12-30T11:24:15Z",
   "ratings": [
     {
       "teamId": "25",
@@ -83,13 +83,13 @@
       "fpiRank": 16
     },
     {
-      "teamId": "19",
-      "fpi": -2.23,
+      "teamId": "28",
+      "fpi": -2.25,
       "fpiRank": 17
     },
     {
-      "teamId": "28",
-      "fpi": -2.25,
+      "teamId": "19",
+      "fpi": -2.3,
       "fpiRank": 18
     },
     {
