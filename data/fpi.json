@@ -1,6 +1,6 @@
 {
   "year": 2026,
-  "updated": "2026-12-30T19:58:35Z",
+  "updated": "2026-12-31T11:42:34Z",
   "ratings": [
     {
       "teamId": "25",
@@ -93,33 +93,33 @@
       "fpiRank": 18
     },
     {
-      "teamId": "20",
-      "fpi": -2.41,
-      "fpiRank": 19
-    },
-    {
-      "teamId": "17",
-      "fpi": -2.69,
-      "fpiRank": 20
-    },
-    {
-      "teamId": "33",
-      "fpi": -3.31,
-      "fpiRank": 21
-    },
-    {
       "teamId": "24",
       "fpi": -3.36,
-      "fpiRank": 22
+      "fpiRank": 19
     },
     {
       "teamId": "11",
       "fpi": -3.47,
-      "fpiRank": 23
+      "fpiRank": 20
     },
     {
       "teamId": "18",
       "fpi": -3.83,
+      "fpiRank": 21
+    },
+    {
+      "teamId": "20",
+      "fpi": -4.01,
+      "fpiRank": 22
+    },
+    {
+      "teamId": "17",
+      "fpi": -4.17,
+      "fpiRank": 23
+    },
+    {
+      "teamId": "23",
+      "fpi": -4.94,
       "fpiRank": 24
     },
     {
@@ -128,13 +128,13 @@
       "fpiRank": 25
     },
     {
-      "teamId": "13",
-      "fpi": -5.88,
+      "teamId": "33",
+      "fpi": -5.08,
       "fpiRank": 26
     },
     {
-      "teamId": "23",
-      "fpi": -5.94,
+      "teamId": "13",
+      "fpi": -5.88,
       "fpiRank": 27
     },
     {
