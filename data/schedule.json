@@ -2440,9 +2440,9 @@
         "away": "BAL",
         "homeId": "4",
         "awayId": "33",
-        "completed": false,
-        "homeScore": null,
-        "awayScore": null
+        "completed": true,
+        "homeScore": 37.0,
+        "awayScore": 30.0
       },
       {
         "date": "2027-01-02T21:30Z",
