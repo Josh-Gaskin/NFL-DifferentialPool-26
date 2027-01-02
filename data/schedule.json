@@ -2435,16 +2435,6 @@
     ],
     "17": [
       {
-        "date": "2027-01-01T01:15Z",
-        "home": "CIN",
-        "away": "BAL",
-        "homeId": "4",
-        "awayId": "33",
-        "completed": true,
-        "homeScore": 37.0,
-        "awayScore": 30.0
-      },
-      {
         "date": "2027-01-02T21:30Z",
         "home": "JAX",
         "away": "WSH",
@@ -2463,6 +2453,16 @@
         "completed": false,
         "homeScore": null,
         "awayScore": null
+      },
+      {
+        "date": "2027-01-01T01:15Z",
+        "home": "CIN",
+        "away": "BAL",
+        "homeId": "4",
+        "awayId": "33",
+        "completed": true,
+        "homeScore": 37.0,
+        "awayScore": 30.0
       },
       {
         "date": "2027-01-03T18:00Z",
